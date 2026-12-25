@@ -27,7 +27,9 @@ Future<String> resolveMiAccountTwoFactor(
     }
     final session = AppWebViewSession({
       'url': key,
-      'storage-scope': 'account:xiaomi',
+      // Named WebView profiles need macOS 14+; use an ephemeral session on
+      // older macOS so the 2FA window still opens there.
+      'ephemeral': true,
       'title': AppLocalizations.of(context)!.settingsMiAccountTwoFactorTitle,
     });
     final result = _verifyInWindow(
